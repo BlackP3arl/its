@@ -16,8 +16,9 @@ const FileUpload = ({ onSuccess, onError }) => {
         setUploading(true);
         try {
             const response = await uploadITS(file);
-            setItsFile({ name: file.name, id: response.data.its_id });
-            onSuccess(`ITS document "${file.name}" uploaded successfully`);
+            const itsData = { name: file.name, id: response.data.its_id };
+            setItsFile(itsData);
+            onSuccess(`ITS document "${file.name}" uploaded successfully`, itsData, 'its');
         } catch (error) {
             onError('Failed to upload ITS document: ' + error.message);
         } finally {
@@ -33,15 +34,13 @@ const FileUpload = ({ onSuccess, onError }) => {
         setUploading(true);
         try {
             const response = await uploadQuotation(file);
-            setQuotationFiles([
-                ...quotationFiles,
-                {
-                    name: file.name,
-                    id: response.data.quotation_id,
-                    supplier: response.data.supplier_name,
-                }
-            ]);
-            onSuccess(`Quotation from "${response.data.supplier_name}" uploaded successfully`);
+            const quotationData = {
+                name: file.name,
+                id: response.data.quotation_id,
+                supplier: response.data.supplier_name,
+            };
+            setQuotationFiles([...quotationFiles, quotationData]);
+            onSuccess(`Quotation from "${response.data.supplier_name}" uploaded successfully`, quotationData, 'quotation');
         } catch (error) {
             onError('Failed to upload quotation: ' + error.message);
         } finally {
@@ -139,20 +138,9 @@ const FileUpload = ({ onSuccess, onError }) => {
 
             {uploading && <p>Uploading...</p>}
 
-            <div className="button-group">
-                <button disabled={!itsFile || quotationFiles.length === 0}>Next</button>
-            </div>
-
             <p style={{ marginTop: '20px', fontSize: '0.9em', color: '#666' }}>
                 Required: ITS document + at least 1 quotation
             </p>
-
-            <input type="hidden" id="itsId" value={itsFile?.id || ''} />
-            <input
-                type="hidden"
-                id="quotationIds"
-                value={quotationFiles.map((q) => q.id).join(',')}
-            />
         </div>
     );
 };
