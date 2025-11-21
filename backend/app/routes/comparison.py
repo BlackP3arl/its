@@ -7,23 +7,24 @@ from app.models.its import ITSDocument, ITSLineItem
 from app.models.quotation import QuotationDocument, QuotationLineItem
 from app.models.comparison import ComparisonSession
 from app.services.comparison_generator import generate_html_table, generate_comparison_data
+from app.schemas.schemas import ComparisonGenerateRequest
 
 router = APIRouter(prefix="/api/comparison", tags=["comparison"])
 
 @router.post("/generate")
-async def generate_comparison(its_id: UUID, quotation_ids: List[UUID], db: Session = Depends(get_db)):
+async def generate_comparison(request: ComparisonGenerateRequest, db: Session = Depends(get_db)):
     """Generate new comparison session"""
-    its_doc = db.query(ITSDocument).filter(ITSDocument.id == its_id).first()
+    its_doc = db.query(ITSDocument).filter(ITSDocument.id == request.its_id).first()
     if not its_doc:
         raise HTTPException(status_code=404, detail="ITS document not found")
 
     try:
         # Create comparison session
-        session = ComparisonSession(its_id=its_id, status="pending")
+        session = ComparisonSession(its_id=request.its_id, status="pending")
         db.add(session)
 
         # Associate quotations
-        for q_id in quotation_ids:
+        for q_id in request.quotation_ids:
             quote_doc = db.query(QuotationDocument).filter(QuotationDocument.id == q_id).first()
             if quote_doc:
                 session.quotation_documents.append(quote_doc)

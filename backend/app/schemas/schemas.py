@@ -126,3 +126,7 @@ class MatchResponse(BaseModel):
 class ValidationResponse(BaseModel):
     validation_results: List[SpecValidationResponse]
     compliance_status: str
+
+class ComparisonGenerateRequest(BaseModel):
+    its_id: UUID
+    quotation_ids: List[UUID]
