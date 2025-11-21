@@ -15,8 +15,6 @@ class QuotationDocument(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     line_items = relationship("QuotationLineItem", back_populates="quotation_document", cascade="all, delete-orphan")
-    matches = relationship("ItemMatch", back_populates="quotation_line_item", foreign_keys="ItemMatch.quotation_line_item_id")
-    comparisons = relationship("ComparisonSession", secondary="comparison_quotations")
 
 class QuotationLineItem(Base):
     __tablename__ = "quotation_line_items"
