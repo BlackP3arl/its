@@ -88,6 +88,7 @@ async def get_comparison(comparison_session_id: UUID, db: Session = Depends(get_
 
         return {
             "comparison_session_id": comparison_session_id,
+            "its_id": session.its_id,
             "its_items": its_items,
             "quotations": quotations,
             "html_table": html_table,
