@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
-    getReviewData,
+    getComparison,
     extractAll,
     updateITSLineItem,
     updateQuotationLineItem,
@@ -26,9 +26,20 @@ const Review = () => {
 
     const loadReviewData = async () => {
         try {
-            const response = await getReviewData(sessionId);
-            setItsItems(response.data.its_line_items);
-            setQuotationItems(response.data.quotation_line_items);
+            // Get comparison session to retrieve ITS and quotation IDs
+            const sessionResponse = await getComparison(sessionId);
+            const its_id = sessionResponse.data.its_id;
+            const quotation_ids = sessionResponse.data.quotations?.map(q => q.id) || [];
+
+            // Extract data from PDFs
+            const extractResponse = await extractAll(its_id, quotation_ids);
+
+            if (extractResponse.data?.its?.line_items) {
+                setItsItems(extractResponse.data.its.line_items);
+            }
+            if (extractResponse.data?.quotations) {
+                setQuotationItems(extractResponse.data.quotations);
+            }
             setLoading(false);
         } catch (error) {
             setStatusMessage('Failed to load review data: ' + error.message);

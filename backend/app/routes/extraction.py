@@ -4,7 +4,7 @@ from uuid import UUID
 from app.database import get_db
 from app.models.its import ITSDocument, ITSLineItem
 from app.models.quotation import QuotationDocument, QuotationLineItem
-from app.schemas.schemas import ExtractionResponse, LineItemBase
+from app.schemas.schemas import ExtractionResponse, LineItemBase, ExtractAllRequest
 from app.services.pdf_extractor import extract_line_items
 from app.utils.file_handler import get_file_path
 from pathlib import Path
@@ -96,19 +96,19 @@ async def extract_quotation(quotation_id: UUID, db: Session = Depends(get_db)):
         raise HTTPException(status_code=500, detail=f"Extraction failed: {str(e)}")
 
 @router.post("/all")
-async def extract_all(its_id: UUID, quotation_ids: list[UUID] = [], db: Session = Depends(get_db)):
+async def extract_all(request: ExtractAllRequest, db: Session = Depends(get_db)):
     """Extract from ITS and all specified quotations"""
     results = {"its": None, "quotations": []}
 
     # Extract ITS
-    its_doc = db.query(ITSDocument).filter(ITSDocument.id == its_id).first()
+    its_doc = db.query(ITSDocument).filter(ITSDocument.id == request.its_id).first()
     if its_doc:
         file_path = get_file_path(its_doc.filename, "its")
         if Path(file_path).exists():
             try:
                 extracted = extract_line_items(file_path)
                 results["its"] = {
-                    "its_id": its_id,
+                    "its_id": request.its_id,
                     "line_items": extracted,
                     "status": "success"
                 }
@@ -116,7 +116,7 @@ async def extract_all(its_id: UUID, quotation_ids: list[UUID] = [], db: Session 
                 results["its"] = {"status": "failed", "error": str(e)}
 
     # Extract quotations
-    for q_id in quotation_ids:
+    for q_id in request.quotation_ids:
         quote_doc = db.query(QuotationDocument).filter(QuotationDocument.id == q_id).first()
         if quote_doc:
             file_path = get_file_path(quote_doc.filename, "quotations")

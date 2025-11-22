@@ -130,3 +130,7 @@ class ValidationResponse(BaseModel):
 class ComparisonGenerateRequest(BaseModel):
     its_id: UUID
     quotation_ids: List[UUID]
+
+class ExtractAllRequest(BaseModel):
+    its_id: UUID
+    quotation_ids: List[UUID] = []
