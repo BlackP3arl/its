@@ -1,0 +1,79 @@
+.create-document {
+  width: 100%;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.template-selector {
+  margin-bottom: var(--spacing-md);
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.template-selector-description {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-bottom: var(--spacing-md);
+}
+
+.template-select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-surface-light);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  transition: all 0.3s ease;
+}
+
+.template-select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+}
+
+.no-templates-hint {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: rgba(255, 217, 61, 0.1);
+  border: 1px dashed rgba(255, 217, 61, 0.5);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.no-templates-hint a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.no-templates-hint a:hover {
+  text-decoration: underline;
+}
+
+.template-info-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm);
+  background: rgba(100, 255, 218, 0.1);
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  border-radius: 6px;
+  margin-bottom: var(--spacing-sm);
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.template-info-banner span {
+  color: var(--color-accent);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.error-message {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.2) 0%, rgba(255, 107, 107, 0.1) 100%);
+  color: var(--color-error);
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  animation: fadeInUp 0.6s ease-out;
+}

@@ -1,12 +1,14 @@
-import os
-from dotenv import load_dotenv
+from pydantic_settings import BaseSettings
 
-load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://localhost/quotation_comparison_db")
-ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+class Settings(BaseSettings):
+    database_url: str = "postgresql://postgres:postgres@localhost:5432/its_db"
+    app_name: str = "ITS Document Manager"
+    
+    class Config:
+        env_file = ".env"
 
-SQLALCHEMY_DATABASE_URL = DATABASE_URL
 
-if SQLALCHEMY_DATABASE_URL.startswith("postgresql"):
-    SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://")
+settings = Settings()
+
+
