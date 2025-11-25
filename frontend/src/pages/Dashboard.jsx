@@ -167,28 +167,56 @@ function Dashboard() {
                   <td onClick={(e) => e.stopPropagation()}>
                     <div className="action-buttons">
                       <button
-                        className="btn btn-secondary btn-sm"
+                        type="button"
+                        className="icon-button view"
                         onClick={() => navigate(`/view/${doc.id}`)}
+                        title="View document"
+                        aria-label="View document"
                       >
-                        View
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
                       </button>
                       <button
-                        className="btn btn-primary btn-sm"
+                        type="button"
+                        className="icon-button edit"
                         onClick={() => navigate(`/edit/${doc.id}`)}
+                        title="Edit document"
+                        aria-label="Edit document"
                       >
-                        Edit
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M3 17.25V21h3.75L19.81 7.94l-3.75-3.75L3 17.25Z" />
+                          <path d="M14.06 4.19l3.75 3.75" />
+                        </svg>
                       </button>
                       <button
-                        className="btn btn-success btn-sm"
+                        type="button"
+                        className="icon-button pdf"
                         onClick={() => handleDownloadPDF(doc.id, doc.document_number)}
+                        title="Download PDF"
+                        aria-label="Download PDF"
                       >
-                        PDF
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M12 5v10" />
+                          <path d="M8 11l4 4 4-4" />
+                          <path d="M5 19h14" />
+                        </svg>
                       </button>
                       <button
-                        className="btn btn-danger btn-sm"
+                        type="button"
+                        className="icon-button delete"
                         onClick={() => handleDelete(doc.id)}
+                        title="Delete document"
+                        aria-label="Delete document"
                       >
-                        Delete
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M6 7h12" />
+                          <path d="M10 11v6" />
+                          <path d="M14 11v6" />
+                          <path d="M9 7V5h6v2" />
+                          <path d="M7 7l1 12h8l1-12" />
+                        </svg>
                       </button>
                     </div>
                   </td>
